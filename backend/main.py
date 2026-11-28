@@ -80,6 +80,8 @@ app = FastAPI(lifespan=lifespan)
 from vehicle_maintenance import register_maintenance_routes
 # REP-1A: fleet utilization summary (read-only, adds no tables).
 from fleet_utilization import register_utilization_routes
+# REP-2A: vehicle condition inspections (adds the vehicleinspection table).
+from vehicle_inspection import register_inspection_routes
 
 app.add_middleware(
     CORSMiddleware,
@@ -99,6 +101,7 @@ def require_staff(x_staff_key: str | None = Header(default=None, alias="X-Staff-
 
 register_maintenance_routes(app, lambda: engine, require_staff)
 register_utilization_routes(app, lambda: engine, require_staff)
+register_inspection_routes(app, lambda: engine, require_staff)
 
 @app.get("/health")
 def health():

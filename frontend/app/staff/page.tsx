@@ -122,6 +122,7 @@ export default function StaffFleetPage() {
       <p>Add vehicles, update listing details, or archive vehicles from the customer catalog.</p>
       <p><a href="/staff/maintenance">Open vehicle maintenance history →</a></p>
       <p><a href="/staff/reports">Open fleet utilization summary →</a></p>
+      <p><a href="/staff/inspections">Open vehicle condition inspections →</a></p>
 
       <section style={styles.panel}>
         <h2>Staff authorization</h2>
