@@ -1,35 +1,61 @@
 # Hawk Rentals
 
-Next.js frontend, FastAPI backend, SQLite database.
+CP317 — Group G-25. Next.js frontend, FastAPI backend, SQLite database.
 
-## Backend
+## Quick start
+
+### Prerequisites
+
+- Git
+- Python 3.12 and pip (version used in CI)
+- Node.js 22 and npm (version used in CI)
+
+Clone the repository:
+
+```sh
+git clone https://github.com/Hawk-Rentals/Hawk-Rentals.git
+cd Hawk-Rentals
+```
+
+### Backend
 
 ```sh
 cd backend
 python -m venv .venv
-# Activate the virtual environment, then:
+```
+
+Activate the virtual environment:
+
+- Linux/macOS: `source .venv/bin/activate`
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
+
+```sh
 python -m pip install -r requirements-dev.txt
 ```
 
-Configure staff access before starting the API. Copy `.env.example` to `.env` and set a long random `STAFF_API_KEY` value. Export that value in the shell used to run the backend (FastAPI does not automatically load `.env` files):
+Set the staff API key and start the backend.
+
+Linux/macOS:
 
 ```sh
-# macOS/Linux
-export STAFF_API_KEY="your-long-random-secret"
+export STAFF_API_KEY="hawk-rentals-demo"
 uvicorn main:app --reload
 ```
+
+Windows PowerShell:
 
 ```powershell
-# Windows PowerShell
-$env:STAFF_API_KEY = "your-long-random-secret"
+$env:STAFF_API_KEY = "hawk-rentals-demo"
 uvicorn main:app --reload
 ```
 
-The first startup creates the SQLite tables and inserts a starter fleet if the vehicle table is empty. Seeding is idempotent: existing vehicle data and staff edits are not overwritten.
+The backend runs at http://localhost:8000. Interactive API documentation is available at http://localhost:8000/docs. FastAPI does not automatically load the supplied `.env.example`; export the key in the shell before starting the server.
 
-Customer vehicle listings are public at `GET /vehicles`. Vehicle creation, editing, and archiving require the `X-Staff-Key` request header to match `STAFF_API_KEY`.
+The first startup creates the SQLite tables and seeds the demo fleet if the vehicle table is empty. Existing records are preserved.
 
-## Frontend
+### Frontend
+
+In a second terminal, from the project root:
 
 ```sh
 cd frontend
@@ -37,7 +63,30 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000/staff` for the staff fleet management page. Enter the same `STAFF_API_KEY` configured for the backend. The page supports adding, editing, archiving, and refreshing vehicles. Archived vehicles remain in the database for reservation history but are excluded from the customer catalog.
+Open http://localhost:3000.
+
+### Test credentials
+
+| User | Credential |
+| --- | --- |
+| Customer | Booking number and private access code generated when a reservation is created |
+| Staff / manager | `hawk-rentals-demo` |
+
+There is no username/password login. The staff key must match the backend's `STAFF_API_KEY`. The example key is for local testing only; use a long random secret outside the demo.
+
+### Main screens
+
+| Screen | Path |
+| --- | --- |
+| Home / reservation creation | `/` |
+| Vehicle catalogue and filters | `/vehicles` |
+| My booking | `/reservations` |
+| Rental history | `/history` |
+| Fleet management | `/staff` |
+| Fleet utilization and rankings | `/staff/reports` |
+| Maintenance history | `/staff/maintenance` |
+
+Customer vehicle listings are public. Staff operations require the configured key in the `X-Staff-Key` header.
 
 ## Demo fleet and photos
 
@@ -178,9 +227,26 @@ The staff utilization report also displays a ranked vehicle table for the select
 
 ## Tests
 
+With the backend virtual environment active:
+
 ```sh
 cd backend
-python -m pytest
+python -m pytest -q
 ```
+
+From the repository root, verify the frontend production build:
+
+```sh
+cd frontend
+npm run build
+```
+
+## Known limitations
+
+- Customer accounts, individual staff accounts, payment processing and refunds are not implemented.
+- Driver's licence details are validated locally and are not persisted in reservation records.
+- Maintenance defects do not automatically block rentals; staff can mark vehicles unavailable.
+- REP-2A vehicle inspection is pending integration into the main branch.
+- Formal accessibility compliance testing has not been performed.
 
 The vehicle management tests use a temporary SQLite database and a test-only staff key.
