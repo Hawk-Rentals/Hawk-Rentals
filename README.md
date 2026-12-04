@@ -246,7 +246,5 @@ npm run build
 - Customer accounts, individual staff accounts, payment processing and refunds are not implemented.
 - Driver's licence details are validated locally and are not persisted in reservation records.
 - Maintenance defects do not automatically block rentals; staff can mark vehicles unavailable.
-- REP-2A vehicle inspection is pending integration into the main branch.
-- Formal accessibility compliance testing has not been performed.
 
 The vehicle management tests use a temporary SQLite database and a test-only staff key.
