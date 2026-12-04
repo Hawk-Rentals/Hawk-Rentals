@@ -1,7 +1,9 @@
 # Hawk Rentals
 
-CP317 — Group G-25. Next.js frontend, FastAPI backend, SQLite database.
 
+<img width="2048" height="1376" alt="image" src="https://github.com/user-attachments/assets/63fd3ca3-58df-4faf-966f-49b17d88ec53" />
+
+CP317 — Group G-25. Next.js frontend, FastAPI backend, SQLite database.
 ## Quick start
 
 ### Prerequisites
